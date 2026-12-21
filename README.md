@@ -43,6 +43,8 @@ var resultPromise3 = resultList.previous(); // cached promise for page 1
 
 ## Development
 
+Node.js 24.22.1 is required (see `.nvmrc`).
+
 1. Install dependencies:
 
     `npm install`
