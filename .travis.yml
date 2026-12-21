@@ -1,9 +1,7 @@
 language: node_js
 
 node_js:
-  - '4'
-  - '8'
-  - 'stable'
+  - '24.22.1'
 
 install:
   - npm install

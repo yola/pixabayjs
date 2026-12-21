@@ -1,9 +1,23 @@
 'use strict';
 
+const puppeteer = require('puppeteer');
+
+process.env.CHROME_BIN = puppeteer.executablePath();
+
 module.exports = function(config) {
   config.set({
     frameworks: ['mocha', 'browserify'],
-    browsers: ['PhantomJS'],
+    browsers: ['ChromeHeadlessNoSandbox'],
+    customLaunchers: {
+      ChromeHeadlessNoSandbox: {
+        base: 'ChromeHeadless',
+        flags: [
+          '--no-sandbox',
+          '--disable-gpu',
+          '--disable-dev-shm-usage'
+        ]
+      }
+    },
     browserify: {
       debug: true,
       watch: true,
@@ -12,7 +26,6 @@ module.exports = function(config) {
       'test/**/*.js': ['browserify']
     },
     files: [
-      'test/test-setup.js',
       'test/*-spec.js'
     ],
     reporters: ['spec'],
